@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Chave de assinatura fixa (vem dos secrets do GitHub). Sem ela, usa a chave de debug.
+def chave = file('release.keystore')
+
+android {
+    namespace 'br.com.jessicaevinicius.padrinhos'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'br.com.jessicaevinicius.padrinhos'
+        minSdk 24
+        targetSdk 35
+        versionCode((System.getenv('VERSION_CODE') ?: '1') as int)
+        versionName "1.${System.getenv('VERSION_CODE') ?: '0'}"
+    }
+
+    // O APK usa exatamente o manual da pasta /manual do repositório
+    sourceSets {
+        main {
+            assets.srcDirs = ['../../manual']
+        }
+    }
+
+    signingConfigs {
+        if (chave.exists()) {
+            release {
+                storeFile chave
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS') ?: 'padrinhos'
+                keyPassword System.getenv('KEY_PASSWORD') ?: System.getenv('KEYSTORE_PASSWORD')
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig chave.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
