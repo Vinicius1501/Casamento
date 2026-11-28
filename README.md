@@ -2,13 +2,24 @@
 
 Manual dos padrinhos interativo, em página web e em app Android.
 
+## Links para os padrinhos
+
+| Quem | Link |
+|---|---|
+| iPhone (ou qualquer navegador) | https://vinicius1501.github.io/Casamento/ |
+| Android (APK) | https://vinicius1501.github.io/Casamento/Manual-Padrinhos-JV.apk |
+
+No iPhone, dá para tocar em **Compartilhar → Adicionar à Tela de Início**: o manual vira um ícone "Padrinhos J&V", igual a um app.
+
 ## Estrutura
 
 | Pasta | O que tem |
 |---|---|
 | `manual/index.html` | O manual dos padrinhos (página única, com envelope, contagem regressiva, cronograma, traje, local e dicas) |
+| `download/Manual-Padrinhos-JV.apk` | O APK mais recente (atualizado sozinho a cada build) |
 | `android/` | App Android que abre o manual em tela cheia, sem barra de navegador |
 | `.github/workflows/apk.yml` | Gera o APK sozinho a cada alteração |
+| `.github/workflows/pages.yml` | Publica a página e o APK no GitHub Pages |
 
 ## Como o APK é gerado
 

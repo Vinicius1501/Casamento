@@ -1,0 +1,52 @@
+name: Publicar página
+
+# Publica o manual (para iPhone e navegador) e o APK em
+# https://vinicius1501.github.io/Casamento/
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manual/**'
+      - 'download/**'
+      - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ['Gerar APK']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Montar o site
+        run: |
+          mkdir -p site
+          cp -r manual/. site/
+          cp download/Manual-Padrinhos-JV.apk site/
+          touch site/.nojekyll
+
+      - uses: actions/configure-pages@v5
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
