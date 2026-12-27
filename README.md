@@ -1,6 +1,6 @@
 # Casamento · Jéssica & Vinícius
 
-Manual dos padrinhos interativo, em página web e em app Android.
+Manual dos padrinhos interativo, em página web e em app Android, e o livrinho de colorir dos pajens e daminhas.
 
 ## Links para os padrinhos
 
@@ -49,3 +49,18 @@ O APK é assinado com uma chave fixa guardada nos *secrets* do repositório
 (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`).
 É ela que permite instalar versões novas por cima das antigas. Guardem uma cópia da chave:
 se ela se perder, quem já instalou precisa desinstalar antes de instalar a versão nova.
+
+## Livrinho de colorir (pajens e daminhas)
+
+App Android de pintar por números com os 12 desenhos do casal. Funciona sem internet e em tablet ou celular, em pé ou deitado.
+
+**Baixar:** https://github.com/Vinicius1501/casamento/raw/main/download/Colorir-JV.apk
+
+| Pasta | O que tem |
+|---|---|
+| `colorir/index.html` | O app (galeria, pintura, dica, progresso salvo) |
+| `colorir/dados/` | Os desenhos, com as áreas, cores e números de cada um |
+| `android-colorir/` | App Android que abre o livrinho em tela cheia |
+| `.github/workflows/apk-colorir.yml` | Gera o `Colorir-JV.apk` sozinho a cada alteração |
+
+É um app separado do Manual dos Padrinhos (os dois podem ficar instalados juntos) e usa a mesma chave de assinatura.
