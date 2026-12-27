@@ -63,4 +63,4 @@ App Android de pintar por números com os 12 desenhos do casal. Funciona sem int
 | `android-colorir/` | App Android que abre o livrinho em tela cheia |
 | `.github/workflows/apk-colorir.yml` | Gera o `Colorir-JV.apk` sozinho a cada alteração |
 
-É um app separado do Manual dos Padrinhos (os dois podem ficar instalados juntos) e usa a mesma chave de assinatura.
+É um app separado do Manual dos Padrinhos (os dois podem ficar instalados juntos). Enquanto os *secrets* da chave não estiverem configurados, cada versão sai com uma chave provisória: para atualizar é preciso desinstalar antes, e o que já foi pintado se perde.
