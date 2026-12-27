@@ -8,3 +8,7 @@ android/.idea/
 # Chave de assinatura nunca vai para o repositório (fica nos secrets)
 *.keystore
 *.jks
+android-colorir/.gradle/
+android-colorir/build/
+android-colorir/app/build/
+android-colorir/local.properties
